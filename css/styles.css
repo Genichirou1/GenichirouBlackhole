@@ -1,0 +1,120 @@
+/* ============================================================
+   Genichirou — Portfolio
+   Стили одноэкранного лендинга с живым фоном (чёрная дыра).
+   ============================================================ */
+
+html, body { margin: 0; padding: 0; background: #050507; overflow: hidden; height: 100%; }
+* { box-sizing: border-box; }
+body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+
+@keyframes ghPulse { 0%,100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.35); } }
+
+.stage { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #050507; overflow: hidden; }
+
+/* ---- полноэкранный лоадер — перекрывает всё, пока сцена не готова ---- */
+#preloader {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 26px; background: #050507; transition: opacity .9s ease;
+}
+#preloader.hide { opacity: 0; pointer-events: none; }
+.pl-ring {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 2px solid rgba(120,150,255,.16); border-top-color: #4fd2ff;
+  animation: plSpin .9s linear infinite;
+}
+@keyframes plSpin { to { transform: rotate(360deg); } }
+.pl-name {
+  font-size: 13px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase;
+  color: #cfe9ff; display: flex; align-items: center; gap: 11px;
+}
+.pl-name .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #4fd2ff;
+  box-shadow: 0 0 10px 2px rgba(79,210,255,.9), 0 0 22px 6px rgba(79,210,255,.45);
+  animation: ghPulse 1.6s ease-in-out infinite;
+}
+
+/* ---- живой фон — чёрная дыра (Sketchfab) ---- */
+#bg { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 0;
+  pointer-events: none; filter: saturate(1.05); }
+
+/* ---- затемнения: диск яркий, левый/нижний край тёмные для читаемости ---- */
+.scrim { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.s1 { background: linear-gradient(100deg, rgba(5,5,8,.94) 0%, rgba(5,5,8,.78) 18%, rgba(5,5,8,.34) 36%, rgba(5,5,8,0) 54%); }
+.s2 { background: linear-gradient(0deg, rgba(5,5,8,.92) 0%, rgba(5,5,8,.55) 15%, rgba(5,5,8,.12) 32%, rgba(5,5,8,0) 48%); }
+.s3 { background: radial-gradient(120% 90% at 75% 30%, rgba(5,5,8,0) 40%, rgba(5,5,8,.5) 100%); }
+
+/* ---- лого ---- */
+.logo { position: absolute; top: 34px; left: 44px; z-index: 5; display: flex; align-items: center; gap: 10px; }
+.logo .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #4fd2ff;
+  box-shadow: 0 0 10px 2px rgba(79,210,255,.9), 0 0 22px 6px rgba(79,210,255,.45);
+  animation: ghPulse 2.8s ease-in-out infinite;
+}
+.logo .t { font-size: 13px; font-weight: 700; letter-spacing: .34em; color: #f3f5fa; text-transform: uppercase; }
+
+/* ---- герой ---- */
+.hero { position: absolute; top: 50%; left: 56px; transform: translateY(-50%); z-index: 4; max-width: 62vw; }
+.hero h1 {
+  margin: 0; font-size: clamp(52px, 7vw, 104px); font-weight: 900; line-height: .92;
+  letter-spacing: -.035em; white-space: nowrap;
+  background: linear-gradient(108deg, #4fd2ff 0%, #9bc4ff 42%, #a36bff 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 60px rgba(79,210,255,.18));
+}
+.hero p { margin: 22px 0 0; font-size: clamp(15px, 1.5vw, 19px); line-height: 1.45; color: #d6dae4; max-width: 440px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip {
+  padding: 6px 13px; border-radius: 8px; font-size: 11.5px; font-weight: 500; letter-spacing: .04em;
+  color: #e3e6ee; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+}
+.chip.cy { color: #cfe9ff; background: rgba(79,210,255,.1); border-color: rgba(79,210,255,.24); }
+.chip.vi { color: #e0d3ff; background: rgba(163,107,255,.12); border-color: rgba(163,107,255,.26); }
+
+/* ---- карточки проектов ---- */
+.cards { position: absolute; bottom: 36px; left: 56px; z-index: 4; display: flex; gap: 16px; }
+.card {
+  text-decoration: none; display: block; width: 268px; padding: 18px 20px 20px; border-radius: 16px;
+  background: rgba(16,18,26,.5); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,.13); box-shadow: 0 12px 36px rgba(0,0,0,.42);
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s, border-color .28s;
+}
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 48px rgba(0,0,0,.5), 0 0 30px rgba(79,210,255,.32);
+  border-color: rgba(79,210,255,.4);
+}
+.card .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.card .name { font-size: 18px; font-weight: 700; letter-spacing: -.01em; color: #f4f6fb; }
+.card .kind { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #6f7c91; }
+.card .desc { margin: 9px 0 14px; font-size: 12.5px; line-height: 1.45; color: #aab0bf; }
+.card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 4px 9px; border-radius: 6px; font-size: 10.5px; font-weight: 500;
+  color: #d6dae4; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+}
+.tag.cy { color: #cfe9ff; background: rgba(79,210,255,.1); border-color: rgba(79,210,255,.2); }
+.tag.vi { color: #e0d3ff; background: rgba(163,107,255,.12); border-color: rgba(163,107,255,.22); }
+
+/* ---- контакты ---- */
+.connect { position: absolute; bottom: 40px; right: 48px; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.connect .lbl { font-size: 10px; font-weight: 600; letter-spacing: .28em; color: #7d8aa0; text-transform: uppercase; }
+.connect a {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 9px 14px; border-radius: 10px;
+  background: rgba(16,18,26,.42); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,.1); transition: border-color .25s, background .25s;
+}
+.connect a:hover { border-color: rgba(79,210,255,.45); background: rgba(79,210,255,.08); }
+.connect a span { font-size: 13px; font-weight: 500; color: #e3e6ee; }
+
+/* ---- адаптив ---- */
+@media (max-width: 760px) {
+  html, body { overflow: auto; }
+  .stage { position: relative; min-height: 100vh; }
+  .hero { position: relative; top: auto; left: auto; transform: none; max-width: none; padding: 120px 24px 0; }
+  .hero h1 { white-space: normal; font-size: 15vw; }
+  .cards { position: relative; bottom: auto; left: auto; flex-direction: column; padding: 32px 24px 0; }
+  .card { width: 100%; }
+  .connect { position: relative; bottom: auto; right: auto; align-items: flex-start; padding: 28px 24px 40px; }
+  .s1, .s3 { background: linear-gradient(0deg, rgba(5,5,8,.96) 30%, rgba(5,5,8,.4) 70%, transparent); }
+}
